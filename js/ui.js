@@ -1,0 +1,55 @@
+export function afficherplant(plants){
+    const plantsgrid = document.getElementById("plant-grid");
+    let content = "";
+    for(let plant of plants)
+    {
+        if(plant.quantity <= 5)
+        {
+            content += `<article class="plant-card">
+                    <img src="${plant.image}" alt="${plant.name}">
+
+                    <div class="plant-content">
+                        <span class="category">${plant.category}</span>
+                        <h3>${plant.name}</h3>
+                        <p>${plant.scientificName}</p>
+                        <p>${plant.exposition}</p>
+
+                        <div class="plant-details">
+                            <strong>${plant.price} DH</strong>
+                            <span>Stock : ${plant.quantity}</span>
+                            <span class="critical-stock">Stock critique</span>
+                        </div>
+
+                        <div class="actions">
+                            <button type="button" class="edit-btn">Modifier</button>
+                            <button type="button" class="delete-btn">Supprimer</button>
+                        </div>
+                    </div>
+                </article>`;    
+
+        }
+        else{
+            content += `<article class="plant-card">
+                    <img src="${plant.image}" alt="${plant.name}">
+
+                    <div class="plant-content">
+                        <span class="category">${plant.category}</span>
+                        <h3>${plant.name}</h3>
+                        <p>${plant.scientificName}</p>
+                        <p>${plant.exposition}</p>
+
+                        <div class="plant-details">
+                            <strong>${plant.price} DH</strong>
+                            <span>Stock : ${plant.quantity}</span>
+                        </div>
+
+                        <div class="actions">
+                            <button type="button" class="edit-btn">Modifier</button>
+                            <button type="button" class="delete-btn">Supprimer</button>
+                        </div>
+                    </div>
+                </article>`;   
+        }
+    }
+    plantsgrid.innerHTML = content;
+}
