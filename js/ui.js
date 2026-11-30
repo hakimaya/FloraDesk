@@ -94,9 +94,13 @@ export function ajoutezplante(plants)
             newplant.quantity = Number(document.getElementById("plant-quantity").value);
             newplant.price = Number(document.getElementById("plant-price").value);
             newplant.image = document.getElementById("plant-image").value;
-            newplant.id =randomUUID();
+            newplant.id = crypto.randomUUID();
+            console.log(newplant);
+            plants.push(newplant);
+            afficherplant(plants);
+            dashboarddata(plants);
+            forminput.reset();
             dialog.close();
-            console.log(newplant)
         })
     buttonannuler.addEventListener("click",function(){
         dialog.close();
