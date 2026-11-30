@@ -1,5 +1,6 @@
 export function afficherplant(plants){
     const plantsgrid = document.getElementById("plant-grid");
+    const emptystate = document.getElementById("empty-state");
     let content = "";
     for(let plant of plants)
     {
@@ -52,4 +53,6 @@ export function afficherplant(plants){
         }
     }
     plantsgrid.innerHTML = content;
+    if(plants.length === 0){emptystate.classList.remove("hidden");}
+    else{emptystate.classList.add("hidden");}
 }
