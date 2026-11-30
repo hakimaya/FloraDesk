@@ -72,3 +72,34 @@ export function dashboarddata(plants){
     totalquantity.textContent = totalq;
     totalvalue.textContent = totalv;
 }
+
+export function ajoutezplante(plants)
+{
+    
+    const buttonajouter = document.getElementById("add-plant");
+    const dialog = document.getElementById("plant-dialog");
+    const buttonannuler = document.getElementById("cancel-form");
+    const forminput = document.getElementById("plant-form");
+    
+    buttonajouter.addEventListener("click", function(){
+        dialog.showModal();
+        
+    })
+    forminput.addEventListener("submit",function(event){
+            event.preventDefault()
+            let newplant = {};
+            newplant.name = document.getElementById("plant-name").value;
+            newplant.category = document.getElementById("plant-category").value;
+            newplant.exposition = document.getElementById("plant-exposition").value;
+            newplant.quantity = Number(document.getElementById("plant-quantity").value);
+            newplant.price = Number(document.getElementById("plant-price").value);
+            newplant.image = document.getElementById("plant-image").value;
+            newplant.id =randomUUID();
+            dialog.close();
+            console.log(newplant)
+        })
+    buttonannuler.addEventListener("click",function(){
+        dialog.close();
+    })
+    
+}
