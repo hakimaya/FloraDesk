@@ -53,6 +53,6 @@ export function afficherplant(plants){
         }
     }
     plantsgrid.innerHTML = content;
-    if(plants.length === 0){emptystate.classList.remove("hidden");}
-    else{emptystate.classList.add("hidden");}
+    if(plants.length === 0){emptystate.hidden = false;}
+    else{emptystate.hidden = true;}
 }
