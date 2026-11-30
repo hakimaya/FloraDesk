@@ -56,3 +56,19 @@ export function afficherplant(plants){
     if(plants.length === 0){emptystate.hidden = false;}
     else{emptystate.hidden = true;}
 }
+export function dashboarddata(plants){
+    const totalreferences = document.getElementById("total-references");
+    const totalquantity = document.getElementById("total-quantity");
+    const totalvalue = document.getElementById("total-value");
+    
+    totalreferences.textContent = plants.length;
+    let totalq = 0;
+    let totalv = 0;
+    for(let plant of plants)
+    {
+        totalq += plant.quantity;
+        totalv += (plant.quantity * plant.price);
+    }
+    totalquantity.textContent = totalq;
+    totalvalue.textContent = totalv;
+}
