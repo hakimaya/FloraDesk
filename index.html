@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script type="module" src="js/main.js"></script>
+</head>
+<body>
+
+    <header class="header">
+        <a href="#" class="logo">🌱 FloraDesk</a>
+        <nav>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#inventory">Inventaire</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <section id="dashboard">
+            <h1>Tableau de bord</h1>
+            <p class="subtitle">Gérez votre pépinière facilement.</p>
+
+            <div class="stats">
+                <article class="stat-card">
+                    <p>Total références</p>
+                    <h2 id="total-references">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Quantité totale</p>
+                    <h2 id="total-quantity">0</h2>
+                </article>
+
+                <article class="stat-card">
+                    <p>Valeur du stock</p>
+                    <h2 id="total-value">0 DH</h2>
+                </article>
+            </div>
+        </section>
+
+        <section class="weather" aria-labelledby="weather-title">
+            <h2 id="weather-title">Météo et conseils</h2>
+
+            <form id="weather-form">
+                <label for="city">Ville</label>
+                <div class="weather-search">
+                    <input type="text" id="city" placeholder="Ex : Safi" required>
+                    <button type="submit">Rechercher</button>
+                </div>
+            </form>
+
+            <p id="weather-loader" role="status" hidden>Chargement...</p>
+            <p id="weather-error" role="alert"></p>
+
+            <div class="weather-info" aria-live="polite">
+                <div>
+                    <h3 id="weather-city">Safi</h3>
+                    <p id="temperature">-- °C</p>
+                    <p id="weather-condition">Météo indisponible</p>
+                </div>
+
+                <div class="care-tip">
+                    <h3>Conseil du jour</h3>
+                    <p id="care-tip">Recherchez une ville pour obtenir un conseil.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="inventory">
+            <div class="section-header">
+                <h2>Inventaire des plantes</h2>
+                <button type="button" id="add-plant">+ Ajouter une plante</button>
+            </div>
+
+            <div class="filters">
+                <div class="field">
+                    <label for="search">Rechercher</label>
+                    <input type="search" id="search" placeholder="Nom de la plante...">
+                </div>
+
+                <div class="field">
+                    <label for="category-filter">Catégorie</label>
+                    <select id="category-filter">
+                        <option value="">Toutes les catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="sort">Trier par</label>
+                    <select id="sort">
+                        <option value="">Par défaut</option>
+                        <option value="name-asc">Nom A-Z</option>
+                        <option value="name-desc">Nom Z-A</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="quantity-asc">Quantité croissante</option>
+                        <option value="quantity-desc">Quantité décroissante</option>
+                    </select>
+                </div>
+            </div>
+
+            <p id="inventory-status" aria-live="polite"></p>
+
+            <div id="plant-grid" class="plant-grid">
+
+                <article class="plant-card">
+                    <img src="https://images.unsplash.com/photo-1545241047-6083a3684587?w=600" alt="Monstera">
+
+                    <div class="plant-content">
+                        <span class="category">Plante d'intérieur</span>
+                        <h3>Monstera</h3>
+                        <p>Lumière indirecte</p>
+
+                        <div class="plant-details">
+                            <strong>69,50 DH</strong>
+                            <span>Stock : 30</span>
+                        </div>
+
+                        <div class="actions">
+                            <button type="button" class="edit-btn">Modifier</button>
+                            <button type="button" class="delete-btn">Supprimer</button>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="plant-card">
+                    <img src="https://images.unsplash.com/photo-1485955900006-10f4d324d411?w=600" alt="Echeveria">
+
+                    <div class="plant-content">
+                        <span class="category">Succulente</span>
+                        <h3>Echeveria Elegans</h3>
+                        <p>Plein soleil</p>
+
+                        <div class="plant-details">
+                            <strong>81 DH</strong>
+                            <span>Stock : 4</span>
+                        </div>
+
+                        <span class="critical-stock">Stock critique</span>
+
+                        <div class="actions">
+                            <button type="button" class="edit-btn">Modifier</button>
+                            <button type="button" class="delete-btn">Supprimer</button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p id="empty-state" hidden>Aucune plante trouvée.</p>
+        </section>
+
+    </main>
+
+    <dialog id="plant-dialog" aria-labelledby="form-title">
+        <h2 id="form-title">Ajouter une plante</h2>
+
+        <form id="plant-form">
+
+            <div class="field">
+                <label for="plant-name">Nom</label>
+                <input type="text" id="plant-name" required aria-describedby="name-error">
+                <small class="error" id="name-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="plant-category">Catégorie</label>
+                <select id="plant-category" required aria-describedby="category-error">
+                    <option value="">Choisir une catégorie</option>
+                    <option value="Aromatique">Aromatique</option>
+                    <option value="Plante d'intérieur">Plante d'intérieur</option>
+                    <option value="Arbre fruitier">Arbre fruitier</option>
+                    <option value="Succulente">Succulente</option>
+                    <option value="Plante ornementale">Plante ornementale</option>
+                </select>
+                <small class="error" id="category-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="plant-exposition">Exposition</label>
+                <select id="plant-exposition" required aria-describedby="exposition-error">
+                    <option value="">Choisir une exposition</option>
+                    <option value="Plein soleil">Plein soleil</option>
+                    <option value="Mi-ombre">Mi-ombre</option>
+                    <option value="Ombre">Ombre</option>
+                    <option value="Lumière indirecte">Lumière indirecte</option>
+                </select>
+                <small class="error" id="exposition-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="plant-quantity">Quantité</label>
+                <input type="number" id="plant-quantity" min="0" step="1" required aria-describedby="quantity-error">
+                <small class="error" id="quantity-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="plant-price">Prix (DH)</label>
+                <input type="number" id="plant-price" min="0" step="0.01" required aria-describedby="price-error">
+                <small class="error" id="price-error"></small>
+            </div>
+
+            <div class="field">
+                <label for="plant-image">URL de l'image (facultatif)</label>
+                <input type="url" id="plant-image" aria-describedby="image-error">
+                <small class="error" id="image-error"></small>
+            </div>
+
+            <div class="actions">
+                <button type="button" id="cancel-form" class="secondary-btn">Annuler</button>
+                <button type="submit">Enregistrer</button>
+            </div>
+
+        </form>
+    </dialog>
+
+    <dialog id="delete-dialog" aria-labelledby="delete-title">
+        <h2 id="delete-title">Confirmer la suppression</h2>
+        <p>Voulez-vous vraiment supprimer cette plante ?</p>
+
+        <div class="actions">
+            <button type="button" id="cancel-delete" class="secondary-btn">Annuler</button>
+            <button type="button" id="confirm-delete" class="delete-btn">Supprimer</button>
+        </div>
+    </dialog>
+
+    <footer>
+        <p>FloraDesk © 2026 — Gestion de pépinière</p>
+    </footer>
+
+</body>
+</html>
