@@ -1,3 +1,8 @@
+const buttonajouter = document.getElementById("add-plant");
+const dialog = document.getElementById("plant-dialog");
+const buttonannuler = document.getElementById("cancel-form");
+const forminput = document.getElementById("plant-form");
+
 export function afficherplant(plants){
     const plantsgrid = document.getElementById("plant-grid");
     const emptystate = document.getElementById("empty-state");
@@ -22,8 +27,8 @@ export function afficherplant(plants){
                         </div>
 
                         <div class="actions">
-                            <button type="button" class="edit-btn">Modifier</button>
-                            <button type="button" class="delete-btn">Supprimer</button>
+                            <button type="button" class="edit-btn" data-id="${plant.id}">Modifier</button>
+                            <button type="button" class="delete-btn" data-id="${plant.id}">Supprimer</button>
                         </div>
                     </div>
                 </article>`;    
@@ -45,8 +50,8 @@ export function afficherplant(plants){
                         </div>
 
                         <div class="actions">
-                            <button type="button" class="edit-btn">Modifier</button>
-                            <button type="button" class="delete-btn">Supprimer</button>
+                            <button type="button" class="edit-btn" data-id="${plant.id}">Modifier</button>
+                            <button type="button" class="delete-btn" data-id="${plant.id}">Supprimer</button>
                         </div>
                     </div>
                 </article>`;   
@@ -105,5 +110,18 @@ export function ajoutezplante(plants)
     buttonannuler.addEventListener("click",function(){
         dialog.close();
     })
+    
+}
+export function buttonmodifier()
+{
+    const editbuttons = document.querySelectorAll(".edit-btn");
+    for(let button of editbuttons)
+    {
+        button.addEventListener("click",function(event){
+        const id = event.target.dataset.id;
+        console.log(id);
+        dialog.showModal();
+    })
+    }
     
 }
