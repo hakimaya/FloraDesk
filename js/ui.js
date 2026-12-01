@@ -3,6 +3,9 @@ const dialog = document.getElementById("plant-dialog");
 const buttonannuler = document.getElementById("cancel-form");
 const forminput = document.getElementById("plant-form");
 let selectedplan = null;
+const dialogsupprimer = document.getElementById("delete-dialog");
+const dialogconfirmdelete = document.getElementById("confirm-delete");
+const dialogannulerdelete = document.getElementById("cancel-delete");
 
 export function afficherplant(plants){
     const plantsgrid = document.getElementById("plant-grid");
@@ -114,6 +117,7 @@ export function ajoutezplante(plants)
             afficherplant(plants);
             dashboarddata(plants);
             buttonmodifier(plants);
+            deleteplant(plants);
             forminput.reset();
             dialog.close();
         })
@@ -125,7 +129,6 @@ export function ajoutezplante(plants)
 export function buttonmodifier(plants)
 {
     const editbuttons = document.querySelectorAll(".edit-btn");
-    console.log(editbuttons.length);
     for(let button of editbuttons)
     {
         button.addEventListener("click",function(event){
@@ -148,5 +151,39 @@ export function buttonmodifier(plants)
                 }
             }
         })   
+    }
+}
+
+export function deleteplant(plants)
+{
+    const buttonsdelete = document.querySelectorAll(".delete-btn");
+    for(let button of buttonsdelete)
+    {
+        button.addEventListener("click",function(event)
+        {
+                dialogsupprimer.showModal(); 
+                const id = event.target.dataset.id;
+                dialogconfirmdelete.onclick = function()
+                {
+                    for(let plant of plants)
+                    {
+                        if(plant.id === id)
+                        {
+                            let i = plants.indexOf(plant);
+                            plants.splice(i,1);
+                            console.log(plants.length);
+                            afficherplant(plants);
+                            dashboarddata(plants);
+                            deleteplant(plants);
+                            buttonmodifier(plants);
+                            break;
+                        }
+                    }
+                    dialogsupprimer.close();
+                }
+                dialogannulerdelete.onclick = function(){
+                        dialogsupprimer.close();
+                }
+        })
     }
 }
