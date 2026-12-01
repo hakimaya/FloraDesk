@@ -1,3 +1,5 @@
+import { validation } from "./validation.js";
+
 const buttonajouter = document.getElementById("add-plant");
 const dialog = document.getElementById("plant-dialog");
 const buttonannuler = document.getElementById("cancel-form");
@@ -92,34 +94,42 @@ export function ajoutezplante(plants)
     })
     forminput.addEventListener("submit",function(event){
             event.preventDefault()
-            let newplant = {};
-            newplant.name = document.getElementById("plant-name").value;
-            newplant.category = document.getElementById("plant-category").value;
-            newplant.exposition = document.getElementById("plant-exposition").value;
-            newplant.quantity = Number(document.getElementById("plant-quantity").value);
-            newplant.price = Number(document.getElementById("plant-price").value);
-            newplant.image = document.getElementById("plant-image").value;
-            newplant.id = crypto.randomUUID();
-            console.log(newplant);
-            if(selectedplan === null)
+            if(validation())
             {
-                plants.push(newplant);
+                let newplant = {};
+                newplant.name = document.getElementById("plant-name").value;
+                newplant.category = document.getElementById("plant-category").value;
+                newplant.exposition = document.getElementById("plant-exposition").value;
+                newplant.quantity = Number(document.getElementById("plant-quantity").value);
+                newplant.price = Number(document.getElementById("plant-price").value);
+                newplant.image = document.getElementById("plant-image").value;
+                newplant.id = crypto.randomUUID();
+                console.log(newplant);
+                if(selectedplan === null)
+                {
+                    plants.push(newplant);
+                }
+                else
+                {
+                        selectedplan.name = document.getElementById("plant-name").value;
+                        selectedplan.category = document.getElementById("plant-category").value;
+                        selectedplan.exposition = document.getElementById("plant-exposition").value;
+                        selectedplan.quantity = Number(document.getElementById("plant-quantity").value);
+                        selectedplan.price = Number(document.getElementById("plant-price").value);
+                        selectedplan.image = document.getElementById("plant-image").value;
+                }
+                afficherplant(plants);
+                dashboarddata(plants);
+                buttonmodifier(plants);
+                deleteplant(plants);
+                forminput.reset();
+                dialog.close();
             }
             else
             {
-                    selectedplan.name = document.getElementById("plant-name").value;
-                    selectedplan.category = document.getElementById("plant-category").value;
-                    selectedplan.exposition = document.getElementById("plant-exposition").value;
-                    selectedplan.quantity = Number(document.getElementById("plant-quantity").value);
-                    selectedplan.price = Number(document.getElementById("plant-price").value);
-                    selectedplan.image = document.getElementById("plant-image").value;
+                return
             }
-            afficherplant(plants);
-            dashboarddata(plants);
-            buttonmodifier(plants);
-            deleteplant(plants);
-            forminput.reset();
-            dialog.close();
+            
         })
     buttonannuler.addEventListener("click",function(){
         dialog.close();

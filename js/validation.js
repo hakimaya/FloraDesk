@@ -92,3 +92,11 @@ export function validation()
     const imageerr = document.getElementById("image-error");
 
     const plantform = document.getElementById("plant-dialog");
+export function realvalidation()
+{
+    plantform.addEventListener("input", function()
+    {
+        validation();
+    })
+}
+    
