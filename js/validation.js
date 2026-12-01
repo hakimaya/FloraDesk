@@ -18,7 +18,7 @@ export function validation()
     const regexn = /^[A-Za-z ]+$/;
     const regexquantity = /^[0-9]+$/;
     const regexprice = /^[0-9]+(\.[0-9]+)?$/;
-    
+    const regeximage = /^https?:\/\/[^\s]+$/;
     
     let name = document.getElementById("plant-name").value.trim();
     let category = document.getElementById("plant-category").value.trim();
@@ -37,6 +37,10 @@ export function validation()
         return false;
     }
     if(Number(price) <= 0 || regexprice.test(price) === false)
+    {
+        return false;
+    }
+    if(regeximage.test(image) === false && image !== "")
     {
         return false;
     }
