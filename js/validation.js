@@ -14,7 +14,7 @@ export function validation()
     "Ombre",
     "Lumière indirecte"
     ];
-    const plantform = document.getElementById("plant-dialog");
+
     const regexn = /^[A-Za-z ]+$/;
     const regexquantity = /^[0-9]+$/;
     const regexprice = /^[0-9]+(\.[0-9]+)?$/;
@@ -27,22 +27,68 @@ export function validation()
     let price = document.getElementById("plant-price").value.trim();
     let image = document.getElementById("plant-image").value.trim() ;
 
-
-    if(regexn.test(name) === false || !categories.includes(category) || !expositions.includes(exposition))
+    let valid = true;
+    if(regexn.test(name) === false  || )
+    {  
+        nameerr.textContent = "	Veuillez saisir un nom valide."; 
+        valid = false;
+    }
+    else
     {
-        return false;
+        nameerr.textContent = "";
+    }
+    if(!categories.includes(category))
+    {
+        categoryerr.textContent = "	Veuillez sélectionner une catégorie valide.";
+        valid = false;
+    }
+    else
+    {
+        categoryerr.textContent = "";
+    }
+    if(!expositions.includes(exposition))
+    {
+        expositionerr.textContent = "	Veuillez sélectionner une exposition valide.";
+        valid = false;
+    }
+    else
+    {
+        expositionerr.textContent = "";
     }
     if(regexquantity.test(quantity) === false || Number(quantity) < 0)
     {
-        return false;
+        quantityerr.textContent = "	La quantité doit être un entier positif ou nul.";
+        valid = false;
+    }
+    else
+    {
+        quantityerr.textContent = "";
     }
     if(Number(price) <= 0 || regexprice.test(price) === false)
     {
-        return false;
+        priceerr.textContent = "Le prix doit être strictement supérieur à 0.";
+        valid = false;
+    }
+    else
+    {
+        priceerr.textContent = "";
     }
     if(regeximage.test(image) === false && image !== "")
     {
-        return false;
+        imageerr.textContent="Veuillez saisir une URL valide (HTTP ou HTTPS).";
+        valid = false;
     }
-    return true;
+    else
+    {
+        imageerr.textContent = "";
+    }
+    return valid;
 }
+    const nameerr = document.getElementById("name-error");
+    const categoryerr = document.getElementById("category-error");
+    const expositionerr = document.getElementById("exporsition-error");
+    const quantityerr = document.getElementById("quantity-error");
+    const priceerr = document.getElementById("price-error");
+    const imageerr = document.getElementById("image-error");
+
+    const plantform = document.getElementById("plant-dialog");
