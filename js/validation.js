@@ -28,7 +28,7 @@ export function validation()
     let image = document.getElementById("plant-image").value.trim() ;
 
     let valid = true;
-    if(regexn.test(name) === false  || )
+    if(regexn.test(name) === false )
     {  
         nameerr.textContent = "	Veuillez saisir un nom valide."; 
         valid = false;
@@ -86,7 +86,7 @@ export function validation()
 }
     const nameerr = document.getElementById("name-error");
     const categoryerr = document.getElementById("category-error");
-    const expositionerr = document.getElementById("exporsition-error");
+    const expositionerr = document.getElementById("exposition-error");
     const quantityerr = document.getElementById("quantity-error");
     const priceerr = document.getElementById("price-error");
     const imageerr = document.getElementById("image-error");
