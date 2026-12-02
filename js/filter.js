@@ -20,10 +20,59 @@ export function filtercatergorie(plants)
     category.addEventListener("change",function()
     {
         let categoryv = category.value;
-        results = plants.filter(plant => plant.category === categoryv)
+        if(categoryv === "")
+        {
+            afficherplant(plants);
+            deleteplant(plants);
+            buttonmodifier(plants);
+        }
+        else
+        {
+            results = plants.filter(plant => plant.category === categoryv)
+            afficherplant(results);
+            deleteplant(plants);
+            buttonmodifier(plants);
+        }
+
+    })
+
+}
+export function sortplants(plants)
+{
+    const sort = document.getElementById("sort");
+
+    sort.addEventListener("change", function()
+    {
+        let sortv = sort.value;
+        let results = [...plants];
+
+        if(sortv === "name-asc")
+        {
+            results.sort((a, b) => a.name.localeCompare(b.name));
+        }
+        else if(sortv === "name-desc")
+        {
+            results.sort((a, b) => b.name.localeCompare(a.name));
+        }
+        else if(sortv === "price-asc")
+        {
+            results.sort((a, b) => a.price - b.price);
+        }
+        else if(sortv === "price-desc")
+        {
+            results.sort((a, b) => b.price - a.price);
+        }
+        else if(sortv === "quantity-asc")
+        {
+            results.sort((a, b) => a.quantity - b.quantity);
+        }
+        else if(sortv === "quantity-desc")
+        {
+            results.sort((a, b) => b.quantity - a.quantity);
+        }
+
         afficherplant(results);
         deleteplant(plants);
         buttonmodifier(plants);
     })
-
 }
