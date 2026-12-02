@@ -12,3 +12,18 @@ export function searchplants(plants)
         buttonmodifier(plants);
     })
 }
+
+export function filtercatergorie(plants)
+{
+    const category = document.getElementById("category-filter");
+    let results = [];
+    category.addEventListener("change",function()
+    {
+        let categoryv = category.value;
+        results = plants.filter(plant => plant.category === categoryv)
+        afficherplant(results);
+        deleteplant(plants);
+        buttonmodifier(plants);
+    })
+
+}

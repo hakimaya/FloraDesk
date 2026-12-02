@@ -24,6 +24,7 @@ export async function getforecast(longitude,latitude){
         const response = await fetch(api);
         if(!response.ok){throw new  Error("Service météo indisponible")}
         const results = await response.json();
+        console.log(results);
         return results.current;
     }
     catch(error)

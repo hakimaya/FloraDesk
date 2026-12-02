@@ -15,7 +15,7 @@ export function validation()
     "Lumière indirecte"
     ];
 
-    const regexn = /^[A-Za-z ]+$/;
+    const regexn = /^[ A-Za-z]+$/;
     const regexquantity = /^[0-9]+$/;
     const regexprice = /^[0-9]+(\.[0-9]+)?$/;
     const regeximage = /^https?:\/\/[^\s]+$/;
