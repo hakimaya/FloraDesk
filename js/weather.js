@@ -13,6 +13,26 @@ export async function getweather(city)
     }
     catch(error)
     {
-        console.error(error.message);
+        throw error;
     }
+}
+export async function getforecast(longitude,latitude){
+    const api = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`;
+    try{
+        const response = await fetch(api);
+        if(!response.ok){throw new  Error("Service météo indisponible")}
+        const results = await response.json();
+        return results.current;
+    }
+    catch(error)
+    {
+        throw error;
+    }
+}
+export async function loadweather(city) {
+    const citydata = await getweather(city);
+    const latitude = citydata.latitude;
+    const longitude = citydata.longitude;
+    const weatherdata = await getforecast(latitude,longitude);
+    console.log(weatherdata);
 }
