@@ -34,6 +34,7 @@ export async function loadweather(city) {
     const latitude = citydata.latitude;
     const longitude = citydata.longitude;
     const weatherdata = await getforecast(longitude,latitude);
+    console.log(citydata);
     console.log(weatherdata);
     const temperature = document.getElementById("temperature");
     temperature.textContent = weatherdata.temperature_2m + " °C"
@@ -42,4 +43,34 @@ export async function loadweather(city) {
     const weathercity = document.getElementById("weather-city");
     weathercity.textContent = citydata.name;
 
+}
+
+
+//Temperature ≤ 2°C	Risque de gel : protéger les plantes fragiles.
+//Temperature ≥ 35°C	Forte chaleur : surveiller l'hydratation des plantes.
+//Wind speed ≥ 40 km/h	Vent fort : mettre les plantes fragiles à l'abri.
+//Precipitation > 0 mm	Risque de pluie : réduire l'arrosage extérieur.
+//Otherwise	Conditions normales : maintenir l'arrosage habituel.
+
+export function conseil(temperature,wind,precipitation)
+{
+    const tips = document.getElementById("care-tip");
+    if(temperature <= 2)
+    {
+        tips.textContent = "Risque de gel : protéger les plantes fragiles.";
+    }
+    else if(temperature >= 35)
+    {
+        tips.textContent = "Forte chaleur : surveiller l'hydratation des plantes.";
+    }
+    else if(wind >= 40)
+    {
+        tips.textContent = "Vent fort : mettre les plantes fragiles à l'abri.";
+    }
+    else if(precipitation > 0)
+    {
+        tips.textContent = "Risque de pluie : réduire l'arrosage extérieur.";
+    }
+    else
+        tips.textContent = "Conditions normales : maintenir l'arrosage habituel.";
 }
