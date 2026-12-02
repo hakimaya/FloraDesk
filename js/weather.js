@@ -74,3 +74,15 @@ export function conseil(temperature,wind,precipitation)
     else
         tips.textContent = "Conditions normales : maintenir l'arrosage habituel.";
 }
+
+export function searchcity()
+{
+    const weatherform = document.getElementById("weather-form");
+    const cityname = document.getElementById("city");
+    let city = "";
+    weatherform.addEventListener("submit",function(event){
+        event.preventDefault();
+        city = cityname.value.trim();
+        loadweather(city)
+    })
+}
