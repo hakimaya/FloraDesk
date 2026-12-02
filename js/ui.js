@@ -166,7 +166,7 @@ export function buttonmodifier(plants)
 
 export function deleteplant(plants)
 {
-    const buttonsdelete = document.querySelectorAll(".delete-btn");
+    const buttonsdelete = document.querySelectorAll("#plant-grid .delete-btn");
     for(let button of buttonsdelete)
     {
         button.addEventListener("click",function(event)
