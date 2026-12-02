@@ -1,3 +1,5 @@
+const loader = document.getElementById("weather-loader");
+
 export async function getweather(city)
 {
     const api = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&countryCode=MA`;   
@@ -30,27 +32,39 @@ export async function getforecast(longitude,latitude){
     }
 }
 export async function loadweather(city) {
-    const citydata = await getweather(city);
-    const latitude = citydata.latitude;
-    const longitude = citydata.longitude;
-    const weatherdata = await getforecast(longitude,latitude);
-    console.log(citydata);
-    console.log(weatherdata);
-    const temperature = document.getElementById("temperature");
-    temperature.textContent = weatherdata.temperature_2m + " °C"
-    const weathercondition = document.getElementById("weather-condition");
-    weathercondition.textContent = "Vent : " + weatherdata.wind_speed_10m + " Km/h | Précipitations : " + weatherdata.precipitation + "mm";
-    const weathercity = document.getElementById("weather-city");
-    weathercity.textContent = citydata.name;
+
+    
+    const weathererror = document.getElementById("weather-error");
+    weathererror.textContent = "";
+    try{
+
+        loader.hidden = false;
+        const citydata = await getweather(city);
+        const latitude = citydata.latitude;
+        const longitude = citydata.longitude;
+        const weatherdata = await getforecast(longitude,latitude);
+        console.log(citydata);
+        console.log(weatherdata);
+        const temperature = document.getElementById("temperature");
+        temperature.textContent = weatherdata.temperature_2m + " °C"
+        const weathercondition = document.getElementById("weather-condition");
+        weathercondition.textContent = "Vent : " + weatherdata.wind_speed_10m + " Km/h | Précipitations : " + weatherdata.precipitation + "mm";
+        const weathercity = document.getElementById("weather-city");
+        weathercity.textContent = citydata.name;
+
+    }
+    catch(error)
+    {
+        
+        weathererror.textContent = error.message;
+    }
+    finally{
+        loader.hidden = true;
+    }
 
 }
 
 
-//Temperature ≤ 2°C	Risque de gel : protéger les plantes fragiles.
-//Temperature ≥ 35°C	Forte chaleur : surveiller l'hydratation des plantes.
-//Wind speed ≥ 40 km/h	Vent fort : mettre les plantes fragiles à l'abri.
-//Precipitation > 0 mm	Risque de pluie : réduire l'arrosage extérieur.
-//Otherwise	Conditions normales : maintenir l'arrosage habituel.
 
 export function conseil(temperature,wind,precipitation)
 {
