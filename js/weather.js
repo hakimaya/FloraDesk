@@ -33,6 +33,13 @@ export async function loadweather(city) {
     const citydata = await getweather(city);
     const latitude = citydata.latitude;
     const longitude = citydata.longitude;
-    const weatherdata = await getforecast(latitude,longitude);
+    const weatherdata = await getforecast(longitude,latitude);
     console.log(weatherdata);
+    const temperature = document.getElementById("temperature");
+    temperature.textContent = weatherdata.temperature_2m + " °C"
+    const weathercondition = document.getElementById("weather-condition");
+    weathercondition.textContent = "Vent : " + weatherdata.wind_speed_10m + " Km/h | Précipitations : " + weatherdata.precipitation + "mm";
+    const weathercity = document.getElementById("weather-city");
+    weathercity.textContent = citydata.name;
+
 }
