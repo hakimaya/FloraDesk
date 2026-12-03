@@ -23,7 +23,7 @@ export function afficherplant(plants){
                     <div class="plant-content">
                         <span class="category">${plant.category}</span>
                         <h3>${plant.name}</h3>
-                        <p>${plant.scientificName}</p>
+                        <p>${plant.scientificName || ""}</p>
                         <p>${plant.exposition}</p>
 
                         <div class="plant-details">
@@ -47,7 +47,7 @@ export function afficherplant(plants){
                     <div class="plant-content">
                         <span class="category">${plant.category}</span>
                         <h3>${plant.name}</h3>
-                        <p>${plant.scientificName}</p>
+                        <p>${plant.scientificName || ""}</p>
                         <p>${plant.exposition}</p>
 
                         <div class="plant-details">
