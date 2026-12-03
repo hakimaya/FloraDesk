@@ -2,7 +2,7 @@ import { fetchdata } from "./data.js";
 import { afficherplant, ajoutezplante, buttonmodifier, dashboarddata, deleteplant } from "./ui.js";
 import { realvalidation } from "./validation.js";
 import { conseil, loadweather, getweather,getforecast, searchcity} from "./weather.js";
-import { filtercatergorie, searchplants } from "./filter.js";
+import { filtercatergorie, searchplants, sortplants } from "./filter.js";
 const data = "./data/plants.json";
 const plants = await fetchdata(data);
 const citydata = await getweather("Safi");
@@ -20,3 +20,4 @@ conseil(weatherdata.temperature_2m,weatherdata.wind_speed_10m,weatherdata.precip
 searchcity();
 searchplants(plants);
 filtercatergorie(plants);
+sortplants(plants);
