@@ -72,16 +72,26 @@ export function dashboarddata(plants){
     const totalquantity = document.getElementById("total-quantity");
     const totalvalue = document.getElementById("total-value");
     
+   
     totalreferences.textContent = plants.filter(plant => plant.quantity >= 1).length;
-    let totalq = 0;
-    let totalv = 0;
-    for(let plant of plants)
+   totalquantity.textContent = plants.reduce((acc,curr)=>
+   {
+    return acc + curr.quantity
+   },0)
+
+   totalvalue.textContent = plants.reduce((acc,curr)=>
     {
-        totalq += plant.quantity;
-        totalv += (plant.quantity * plant.price);
-    }
-    totalquantity.textContent = totalq;
-    totalvalue.textContent = totalv;
+        return acc+(curr.quantity*curr.price);
+    },0) + " DH"
+    // let totalq = 0;
+    // let totalv = 0;
+    // for(let plant of plants)
+    // {
+    //     totalq += plant.quantity;
+    //     totalv += (plant.quantity * plant.price);
+    // }
+    // totalquantity.textContent = totalq;
+    // totalvalue.textContent = totalv;
 }
 
 export function ajoutezplante(plants)
