@@ -1,14 +1,10 @@
 import { fetchdata } from "./data.js";
 import { afficherplant, ajoutezplante, buttonmodifier, dashboarddata, deleteplant } from "./ui.js";
 import { realvalidation } from "./validation.js";
-import { loadweather, getweather,getforecast, searchcity} from "./weather.js";
+import { loadweather, searchcity} from "./weather.js";
 import { filtrerplants } from "./filter.js";
 const data = "./data/plants.json";
 const plants = await fetchdata(data);
-const citydata = await getweather("Safi");
-const latitude = citydata.latitude;
-const longitude = citydata.longitude;
-export const weatherdata = await getforecast(longitude,latitude);
 afficherplant(plants);
 dashboarddata(plants);
 ajoutezplante(plants);
