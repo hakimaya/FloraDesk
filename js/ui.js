@@ -72,7 +72,7 @@ export function dashboarddata(plants){
     const totalquantity = document.getElementById("total-quantity");
     const totalvalue = document.getElementById("total-value");
     
-    totalreferences.textContent = plants.length;
+    totalreferences.textContent = plants.filter(plant => plant.quantity >= 1).length;
     let totalq = 0;
     let totalv = 0;
     for(let plant of plants)
