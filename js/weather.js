@@ -1,3 +1,4 @@
+
 const loader = document.getElementById("weather-loader");
 
 export async function getweather(city)
@@ -44,6 +45,7 @@ export async function loadweather(city) {
         const latitude = citydata.latitude;
         const longitude = citydata.longitude;
         const weatherdata = await getforecast(longitude,latitude);
+        conseil(weatherdata.temperature_2m,weatherdata.wind_speed_10m,weatherdata.precipitation);
         console.log(citydata);
         console.log(weatherdata);
         const temperature = document.getElementById("temperature");
