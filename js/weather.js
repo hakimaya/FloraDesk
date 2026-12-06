@@ -54,7 +54,7 @@ export async function loadweather(city) {
         weathercondition.textContent = "Vent : " + weatherdata.wind_speed_10m + " Km/h | Précipitations : " + weatherdata.precipitation + "mm";
         const weathercity = document.getElementById("weather-city");
         weathercity.textContent = citydata.name;
-
+        localStorage.setItem("city", citydata.name);
     }
     catch(error)
     {

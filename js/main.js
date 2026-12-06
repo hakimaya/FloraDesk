@@ -12,6 +12,6 @@ ajoutezplante(plants);
 buttonmodifier(plants);
 deleteplant(plants);
 realvalidation();
-loadweather("Safi");
+loadweather(localStorage.getItem("city") ?? "Safi");
 searchcity();
 filtrerplants(plants);
