@@ -3,8 +3,9 @@ import { afficherplant, ajoutezplante, buttonmodifier, dashboarddata, deleteplan
 import { realvalidation } from "./validation.js";
 import { loadweather, searchcity} from "./weather.js";
 import { filtrerplants } from "./filter.js";
+import { load } from "./sauvegarde.js";
 const data = "./data/plants.json";
-const plants = await fetchdata(data);
+const plants = load() ?? await fetchdata(data);
 afficherplant(plants);
 dashboarddata(plants);
 ajoutezplante(plants);
