@@ -1,5 +1,5 @@
 import { validation } from "./validation.js";
-
+import { saveplants } from "./sauvegarde.js";
 const buttonajouter = document.getElementById("add-plant");
 const dialog = document.getElementById("plant-dialog");
 const buttonannuler = document.getElementById("cancel-form");
@@ -128,6 +128,7 @@ export function ajoutezplante(plants)
                         selectedplan.price = Number(document.getElementById("plant-price").value);
                         selectedplan.image = document.getElementById("plant-image").value;
                 }
+                saveplants(plants);
                 afficherplant(plants);
                 dashboarddata(plants);
                 buttonmodifier(plants);
@@ -191,6 +192,7 @@ export function deleteplant(plants)
                         {
                             let i = plants.indexOf(plant);
                             plants.splice(i,1);
+                            saveplants(plants);
                             console.log(plants.length);
                             afficherplant(plants);
                             dashboarddata(plants);
