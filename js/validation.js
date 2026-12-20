@@ -1,102 +1,30 @@
-export function validation()
-{
-    const categories = [
-    "Aromatique",
-    "Plante d'intérieur",
-    "Arbre fruitier",
-    "Succulente",
-    "Plante ornementale"
-    ];
+import { categories, expositions } from './data.js';
 
-    const expositions = [
-    "Plein soleil",
-    "Mi-ombre",
-    "Ombre",
-    "Lumière indirecte"
-    ];
-
-    const regexn = /^[ A-Za-z]+$/;
-    const regexquantity = /^[0-9]+$/;
-    const regexprice = /^[0-9]+(\.[0-9]+)?$/;
-    const regeximage = /^https?:\/\/[^\s]+$/;
-    
-    let name = document.getElementById("plant-name").value.trim();
-    let category = document.getElementById("plant-category").value.trim();
-    let exposition = document.getElementById("plant-exposition").value.trim();
-    let quantity = document.getElementById("plant-quantity").value.trim();
-    let price = document.getElementById("plant-price").value.trim();
-    let image = document.getElementById("plant-image").value.trim() ;
-
-    let valid = true;
-    if(regexn.test(name) === false )
-    {  
-        nameerr.textContent = "	Veuillez saisir un nom valide."; 
-        valid = false;
-    }
-    else
-    {
-        nameerr.textContent = "";
-    }
-    if(!categories.includes(category))
-    {
-        categoryerr.textContent = "	Veuillez sélectionner une catégorie valide.";
-        valid = false;
-    }
-    else
-    {
-        categoryerr.textContent = "";
-    }
-    if(!expositions.includes(exposition))
-    {
-        expositionerr.textContent = "	Veuillez sélectionner une exposition valide.";
-        valid = false;
-    }
-    else
-    {
-        expositionerr.textContent = "";
-    }
-    if(regexquantity.test(quantity) === false || Number(quantity) < 0)
-    {
-        quantityerr.textContent = "	La quantité doit être un entier positif ou nul.";
-        valid = false;
-    }
-    else
-    {
-        quantityerr.textContent = "";
-    }
-    if(Number(price) <= 0 || regexprice.test(price) === false)
-    {
-        priceerr.textContent = "Le prix doit être strictement supérieur à 0.";
-        valid = false;
-    }
-    else
-    {
-        priceerr.textContent = "";
-    }
-    if(regeximage.test(image) === false && image !== "")
-    {
-        imageerr.textContent="Veuillez saisir une URL valide (HTTP ou HTTPS).";
-        valid = false;
-    }
-    else
-    {
-        imageerr.textContent = "";
-    }
-    return valid;
+export const fields=['name','scientificName','category','exposition','quantity','price','image'];
+export function validWebUrl(value){
+  try { const url=new URL(value); return ['http:','https:'].includes(url.protocol) && !url.username && !url.password; }
+  catch {return false;}
 }
-    const nameerr = document.getElementById("name-error");
-    const categoryerr = document.getElementById("category-error");
-    const expositionerr = document.getElementById("exposition-error");
-    const quantityerr = document.getElementById("quantity-error");
-    const priceerr = document.getElementById("price-error");
-    const imageerr = document.getElementById("image-error");
 
-    const plantform = document.getElementById("plant-dialog");
-export function realvalidation()
-{
-    plantform.addEventListener("input", function()
-    {
-        validation();
-    })
+export function validatePlant(data) {
+  const errors={};
+  const name=data.name.trim();
+  if (!name || name.length>100 || !/^[\p{L}\p{M}][\p{L}\p{M}\p{N} .’'()\-]*$/u.test(name)) errors.name='Saisissez un nom valide (100 caractères maximum).';
+  if (data.scientificName.length>150 || (data.scientificName && !/^[\p{L}\p{M}\p{N} .’'()×\-]+$/u.test(data.scientificName))) errors.scientificName='Saisissez un nom scientifique valide.';
+  if (!categories.includes(data.category)) errors.category='Choisissez une catégorie.';
+  if (!expositions.includes(data.exposition)) errors.exposition='Choisissez une exposition.';
+  if (!/^\d+$/.test(data.quantity) || !Number.isSafeInteger(Number(data.quantity)) || Number(data.quantity)>1000000) errors.quantity='Entier compris entre 0 et 1 000 000.';
+  if (!/^\d+(\.\d{1,2})?$/.test(data.price) || Number(data.price)<=0 || Number(data.price)>1000000) errors.price='Prix entre 0,01 et 1 000 000 DH (2 décimales maximum).';
+  if (data.image && !validWebUrl(data.image)) errors.image='Utilisez une URL HTTP ou HTTPS valide.';
+  return errors;
 }
-    
+
+export function readForm() {
+  return Object.fromEntries(fields.map(field=>[field,document.getElementById('plant-'+field).value.trim()]));
+}
+export function setFormErrors(errors={}) {
+  fields.forEach(field=>{
+    document.getElementById(field+'-error').textContent=errors[field] || '';
+    document.getElementById('plant-'+field).setAttribute('aria-invalid',String(Boolean(errors[field])));
+  });
+}

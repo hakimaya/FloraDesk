@@ -1,127 +1,104 @@
 # 🌿 FloraDesk
 
-FloraDesk est une application web de gestion de pépinière permettant de gérer l'inventaire des plantes, de suivre les stocks et de consulter la météo pour adapter les conseils d'entretien.
+A responsive plant nursery inventory workspace built with **HTML, CSS and Vanilla JavaScript**. FloraDesk helps nursery managers track stock, monitor its value, maintain plant records and view weather-based care suggestions.
 
-## Objectifs du projet
+**Aya Hakim — YouCode Safi · UM6P | 2026–2027**  
+Individual learning project · Sprint 3 (30 November – 4 December 2026). This editorial redesign retains the original catalogue and functionality with a new visual identity, an inventory-first layout, and botanical reference photography.
 
-- Digitaliser la gestion des stocks.
-- Réduire les erreurs de comptage.
-- Identifier les stocks critiques.
-- Adapter l'entretien des plantes aux conditions météorologiques.
+## Features
 
-## Fonctionnalités
+- Live dashboard: number of plant references, total quantity, inventory value in MAD and critical stock (≤ 5 units).
+- Stock breakdown by category, calculated from the actual inventory.
+- Create, edit and delete plant records, with field-level validation and deletion confirmation.
+- Search by common or scientific name, category and stock filters, and sorting by price, quantity or name.
+- Inventory-first botanical catalogue, with a compact stock ledger, category chart, table and photo-grid views, pagination and responsive layouts.
+- LocalStorage persistence and CSV export of the full inventory, including names, categories, prices and quantities.
+- Current weather for Moroccan cities using Open-Meteo Geocoding and Forecast APIs, with temperature, wind, precipitation and conditional care tips.
+- Loading, error and empty states. Sample plant photos are cached locally, with unrelated original images replaced by illustrative botanical photographs; unavailable user-supplied images have a fallback.
 
-- Tableau de bord avec des KPIs dynamiques.
-- Ajout, modification et suppression des plantes (CRUD).
-- Validation des formulaires avec Regex.
-- Alerte de stock critique (quantité ≤ 5).
-- Recherche dynamique par nom commun ou scientifique.
-- Filtrage par catégorie.
-- Tri par nom, prix et quantité.
-- Consultation de la météo par ville avec Open-Meteo.
-- Conseils d'entretien selon les conditions météorologiques.
-- Gestion des états de chargement, d'erreur et de résultats vides.
-- Interface responsive et accessible.
+## Getting started
 
-## Technologies utilisées
+No npm dependencies, database, API key or build step are required.
 
-- HTML5
-- CSS3 (Flexbox, Grid et Media Queries)
-- JavaScript Vanilla (ES6+)
-- JSON
-- API Open-Meteo
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/hakimaya/FloraDesk.git
+   cd FloraDesk
+   ```
+2. Open the project in VS Code and launch `index.html` with Live Server, or run a local HTTP server:
+   ```bash
+   python -m http.server 8000
+   ```
+3. Open http://localhost:8000.
+
+Run from a local web server, not by double-clicking index.html, because JavaScript modules and fetch require an HTTP(S) origin. An internet connection is required for current weather and newly supplied external image URLs.
+
+## Tech stack
+
+- HTML5, CSS3 (Grid, Flexbox, responsive media queries)
+- JavaScript ES modules, DOM API, Fetch API, LocalStorage
+- JSON catalogue (120 plant records)
+- Open-Meteo APIs
 - Git & GitHub
-- Jira
 
-## Structure du projet
+## Project structure
 
-```
+```text
 FloraDesk/
+├── assets/           # Brand, licensed font and original catalogue photographs
 ├── css/
-│   └── style.css
+│   └── style.css     # Layout, design system, responsive styles
 ├── data/
-│   └── plants.json
+│   └── plants.json   # Original sample inventory
 ├── js/
-│   ├── data.js
-│   ├── filter.js
-│   ├── main.js
-│   ├── ui.js
-│   ├── validation.js
-│   └── weather.js
-├── screenshots/
-│   ├── dashboard.png
-│   ├── inventory.png
-│   └── crud.png
-├── .gitignore
+│   ├── main.js       # App initialization, state, event handling
+│   ├── data.js       # Data loading and KPI calculations
+│   ├── ui.js         # DOM rendering, charts, inventory views
+│   ├── filter.js     # Search, filter and sorting logic
+│   ├── validation.js # Form input validation
+│   ├── sauvegarde.js# LocalStorage load/save
+│   ├── weather.js    # Weather requests and care suggestions
+│   ├── export.js     # CSV serialization and download
+│   ├── images.js     # Mapping from source URLs to local images
+│   └── icons.js      # Reusable interface icons
+├── tests/            # Node.js unit tests
 ├── index.html
+├── package.json      # Optional test command; no dependencies
 └── README.md
 ```
 
-## Installation et lancement
+## Data and limitations
 
-1. Cloner le dépôt :
+The first visit loads 120 sample plant records from JSON. Changes are stored in the current browser and origin under the original `plants` LocalStorage key. This is a client-side educational application, not a multi-user or server-backed stock database; clearing browser storage resets the local inventory on the next load. Weather tips are general rules, not AI-generated plant-care advice. For sample plant images, the catalogue uses representative plant photographs across varieties. Unrelated photos in the original dataset were replaced by botanical images; photos are not verified botanical identifications.
 
-```bash
-git clone https://github.com/hakimaya/FloraDesk.git
-```
+## Tests
 
-2. Accéder au dossier :
+Node.js 20+ is recommended for running the optional tests:
 
 ```bash
-cd FloraDesk
+npm test
 ```
 
-3. Ouvrir le projet dans Visual Studio Code.
-4. Lancer `index.html` avec Live Server.
+The tests cover original catalogue integrity, KPIs, filtering, validation and safe CSV formatting. See [TESTING.md](TESTING.md) for verification details.
 
-Aucune installation de dépendances ni clé API n'est nécessaire.
+## Image and font credits
 
-## Captures d'écran
+- Original sample inventory photo URLs supplied in `data/plants.json` originate from [Unsplash](https://unsplash.com). The retained local assets and replacement illustrations are mapped in `js/images.js`. See [IMAGE-CREDITS.md](IMAGE-CREDITS.md) for replacement photograph credits.
+- DM Sans by Colophon Foundry, distributed under the [SIL Open Font License](assets/fonts/OFL.txt); Fraunces by Undercase Type, distributed under the [SIL Open Font License](assets/fonts/Fraunces-OFL.txt).
+- Additional species-level Commons photo references and attribution are listed in [IMAGE-CREDITS.md](IMAGE-CREDITS.md).
 
-### Tableau de bord
+## Screenshots
 
-![Tableau de bord](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png)
 
-### Inventaire des plantes
+![Inventory — card view](screenshots/inventory.png)
 
-![Inventaire](screenshots/inventory.png)
+![Inventory — table view](screenshots/table.png)
 
-### Formulaire d'ajout
+![Add plant form](screenshots/form.png)
 
-![Ajout d'une plante](screenshots/crud.png)
+![Mobile dashboard](screenshots/mobile.png)
 
-## Architecture JavaScript
+![Mobile catalogue](screenshots/mobile-inventory.png)
 
-| Fichier | Responsabilité |
-|---|---|
-| data.js | Chargement des données JSON |
-| main.js | Initialisation de l'application |
-| ui.js | Affichage, CRUD et calcul des KPIs |
-| filter.js | Recherche, filtrage et tri |
-| validation.js | Validation des formulaires |
-| weather.js | Consommation des API météo et conseils |
-
-## Gestion des données
-
-Les données initiales sont chargées depuis le fichier `plants.json` avec Fetch et async/await.
-
-Les modifications de l'inventaire sont gérées en mémoire et sont réinitialisées après le rechargement de la page.
-
-## Gestion du projet
-
-La planification et le suivi des tâches sont réalisés avec Jira.
-
-Le versioning est assuré avec Git et GitHub en utilisant des commits conventionnels.
-
-- [Dépôt GitHub](https://github.com/hakimaya/FloraDesk)
-- [Tableau Jira](https://hakimaya630.atlassian.net/jira/software/projects/FLOR/boards/35)
-
-## Auteur
-
-**Aya Hakim**
-
-YouCode Safi — Promotion 2026/2027
-
-Projet individuel — Sprint 3
-
-Du 30 novembre au 4 décembre 2026.
+Screenshots were captured in a test browser using the original catalogue and an explicitly mocked Safi weather response for deterministic UI testing. The deployed application calls Open-Meteo directly; no simulated weather is included in the project.

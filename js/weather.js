@@ -1,105 +1,60 @@
+import {$} from './ui.js';
 
-const loader = document.getElementById("weather-loader");
-
-export async function getweather(city)
-{
-    const api = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=fr&countryCode=MA`;   
-    try{
-        const response = await fetch(api);
-        if(!response.ok){throw new Error()}
-        const results = await response.json();
-        if(!results.results || results.results.length === 0)
-        {
-            throw new Error("Ville introuvable");
-        }
-        return results.results[0];
-    }
-    catch(error)
-    {
-        throw error;
-    }
+export function careTip(temperature,wind,precipitation){
+  if(temperature<=2) return 'Risque de gel : protégez les plantes fragiles.';
+  if(temperature>=35) return 'Forte chaleur : surveillez l’hydratation des plantes.';
+  if(wind>=40) return 'Vent fort : mettez les plantes fragiles à l’abri.';
+  if(precipitation>0) return 'Pluie : vérifiez le sol avant d’arroser à l’extérieur.';
+  return 'Conditions modérées : adaptez l’arrosage à l’humidité du sol.';
 }
-export async function getforecast(longitude,latitude){
-    const api = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,wind_speed_10m,precipitation`;
-    try{
-        const response = await fetch(api);
-        if(!response.ok){throw new  Error("Service météo indisponible")}
-        const results = await response.json();
-        console.log(results);
-        return results.current;
-    }
-    catch(error)
-    {
-        throw error;
-    }
-}
-export async function loadweather(city) {
-
-    
-    const weathererror = document.getElementById("weather-error");
-    weathererror.textContent = "";
-    try{
-
-        loader.hidden = false;
-        const citydata = await getweather(city);
-        const latitude = citydata.latitude;
-        const longitude = citydata.longitude;
-        const weatherdata = await getforecast(longitude,latitude);
-        conseil(weatherdata.temperature_2m,weatherdata.wind_speed_10m,weatherdata.precipitation);
-        console.log(citydata);
-        console.log(weatherdata);
-        const temperature = document.getElementById("temperature");
-        temperature.textContent = weatherdata.temperature_2m + " °C"
-        const weathercondition = document.getElementById("weather-condition");
-        weathercondition.textContent = "Vent : " + weatherdata.wind_speed_10m + " Km/h | Précipitations : " + weatherdata.precipitation + "mm";
-        const weathercity = document.getElementById("weather-city");
-        weathercity.textContent = citydata.name;
-        localStorage.setItem("city", citydata.name);
-    }
-    catch(error)
-    {
-        
-        weathererror.textContent = error.message;
-    }
-    finally{
-        loader.hidden = true;
-    }
-
+let controller=null;
+async function getJSON(url,signal){
+  const response=await fetch(url,{signal});
+  if(!response.ok)throw new Error('Service météo indisponible.');
+  return response.json();
 }
 
-
-
-export function conseil(temperature,wind,precipitation)
-{
-    const tips = document.getElementById("care-tip");
-    if(temperature <= 2)
-    {
-        tips.textContent = "Risque de gel : protéger les plantes fragiles.";
-    }
-    else if(temperature >= 35)
-    {
-        tips.textContent = "Forte chaleur : surveiller l'hydratation des plantes.";
-    }
-    else if(wind >= 40)
-    {
-        tips.textContent = "Vent fort : mettre les plantes fragiles à l'abri.";
-    }
-    else if(precipitation > 0)
-    {
-        tips.textContent = "Risque de pluie : réduire l'arrosage extérieur.";
-    }
-    else
-        tips.textContent = "Conditions normales : maintenir l'arrosage habituel.";
+export async function loadWeather(city){
+  city=city.trim();
+  if(!city)return;
+  if(controller)controller.abort();
+  const request=new AbortController();
+  controller=request;
+  const timeout=setTimeout(()=>request.abort('timeout'),12000);
+  $('weather-city').textContent=city;
+  $('temperature').textContent='— °C';
+  $('weather-condition').textContent='Recherche en cours';
+  $('care-tip').textContent='En attente de données météo.';
+  $('weather-error').textContent='';
+  $('weather-loader').hidden=false;
+  try{
+    const places=await getJSON('https://geocoding-api.open-meteo.com/v1/search?'+new URLSearchParams({name:city,count:'1',language:'fr',countryCode:'MA'}),request.signal);
+    const place=places.results?.[0];
+    if(!place)throw new Error('Ville introuvable au Maroc.');
+    const forecast=await getJSON('https://api.open-meteo.com/v1/forecast?'+new URLSearchParams({latitude:String(place.latitude),longitude:String(place.longitude),current:'temperature_2m,wind_speed_10m,precipitation'}),request.signal);
+    const data=forecast.current;
+    if(!data || ![data.temperature_2m,data.wind_speed_10m,data.precipitation].every(Number.isFinite))throw new Error('Données météo incomplètes.');
+    if(controller!==request)return;
+    $('weather-city').textContent=place.name;
+    $('temperature').textContent=data.temperature_2m.toLocaleString('fr-MA')+' °C';
+    $('weather-condition').textContent='Vent : '+data.wind_speed_10m.toLocaleString('fr-MA')+' km/h\nPluie : '+data.precipitation.toLocaleString('fr-MA')+' mm';
+    $('care-tip').textContent=careTip(data.temperature_2m,data.wind_speed_10m,data.precipitation);
+    try{localStorage.setItem('city',place.name);}catch{}
+  }catch(error){
+    if(controller!==request)return;
+    $('weather-condition').textContent='Météo indisponible';
+    $('weather-error').textContent=request.signal.aborted?'La requête a expiré. Réessayez.':error instanceof TypeError?'Connexion météo impossible. Vérifiez votre connexion.':error.message||'Connexion impossible.';
+    $('care-tip').textContent='Aucun conseil météo disponible pour le moment.';
+  }finally{
+    clearTimeout(timeout);
+    if(controller===request){$('weather-loader').hidden=true;controller=null;}
+  }
 }
 
-export function searchcity()
-{
-    const weatherform = document.getElementById("weather-form");
-    const cityname = document.getElementById("city");
-    let city = "";
-    weatherform.addEventListener("submit",function(event){
-        event.preventDefault();
-        city = cityname.value.trim();
-        loadweather(city)
-    })
+export function setupWeather(){
+  let city='Safi';
+  try{city=localStorage.getItem('city')||city;}catch{}
+  $('city').value=city;
+  $('weather-form').addEventListener('submit',e=>{e.preventDefault();loadWeather($('city').value);});
+  loadWeather(city);
 }

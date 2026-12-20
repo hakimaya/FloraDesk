@@ -1,16 +1,15 @@
-export function saveplants(plants)
-{
-    localStorage.setItem("plants",JSON.stringify(plants));
-}
-export function load()
-{
+import { isInventory } from './data.js';
 
-    let saved = localStorage.getItem("plants")
-    if(saved)
-    {
-        
-        return  JSON.parse(saved);
-    }
-    else
-        return null
+const KEY = 'plants'; // Keep the original key to preserve existing FloraDesk inventories.
+export function load() {
+  const raw = localStorage.getItem(KEY);
+  if (raw === null) return null;
+  const plants = JSON.parse(raw);
+  if (!isInventory(plants)) throw new Error('Les données locales sont invalides.');
+  return plants;
+}
+
+export function savePlants(plants) {
+  if (!isInventory(plants)) throw new Error('Inventaire invalide.');
+  localStorage.setItem(KEY, JSON.stringify(plants));
 }
